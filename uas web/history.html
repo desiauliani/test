@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 History - Mercedes-Benz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-dark: #000000;
+            --secondary-gray: #1a1a1a;
+            --mercedes-silver: #00d2be;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Custom */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand img {
+            height: 28px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-dark);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            z-index: 1060;
+            min-width: 220px; 
+            right: 0;  
+            left: auto;              
+        }
+
+        .dropdown-item {
+            padding: 0.7rem 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background: #f8f9fa;
+            padding-left: 2rem;
+        }
+
+        .dropdown-item i {
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+
+        /* Hero Section */
+        .hero-f1 {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: white;
+            padding: 150px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-f1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&q=80') center/cover;
+            opacity: 0.2;
+        }
+
+        .hero-f1 .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* World Champions */
+        .champion-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            height: 100%;
+            border-top: 5px solid var(--mercedes-silver);
+        }
+
+        .champion-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border-top-color: #ffc107;
+        }
+
+        .trophy-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .champion-years {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--mercedes-silver) 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .champion-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .champion-description {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-gray);
+        }
+
+        footer a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-f1 {
+                padding: 120px 0 60px;
+            }
+
+            .trophy-icon {
+                font-size: 3rem;
+            }
+
+            .champion-name {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.8s ease;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="Mercedes.html">
+                <img src="Mercedes-Benz-Logo.png" alt="Logo Mercedes">
+                MERCEDES-BENZ
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="Mercedes.html">Home</a>
+                    </li>              
+                    <li class="nav-item">
+                        <a class="nav-link" href="Mercedes.html#vehicles">Vehicles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Mercedes.html#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Mercedes.html#innovation">Innovation</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#about" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            About
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="aboutmercy.html"><i class="bi bi-building"></i>About</a></li>
+                            <li><a class="dropdown-item" href="ourteam.html"><i class="bi bi-people"></i>Our Team</a></li>
+                            <li><a class="dropdown-item active" href="history.html"><i class="bi bi-clock-history"></i>History</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="profilee.html"><i class="bi bi-person-circle"></i>My Profile</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-f1">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-10 mx-auto text-center animate-fade-up">
+                    <h1 class="display-2 fw-bold mb-4">Mercedes F1 World Champions</h1>
+                    <p class="lead fs-4">Celebrating the drivers who brought glory to the Silver Arrows</p>
+                    <p class="fs-5 mt-4">From the legendary Juan Manuel Fangio in the 1950s to Lewis Hamilton's modern dominance, these champions represent the pinnacle of motorsport excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- World Champions Section -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="champion-card">
+                       <img src="Juan-Manuel-Fangio.webp" alt="" class="card-img-top" style="height: 350px; object-fit: cover;">
+                        <h3 class="champion-name">Juan Manuel Fangio</h3>
+                        <div class="champion-years">1954 • 1955</div>
+                        <p class="champion-description">The legendary Argentine driver who dominated the 1950s with Mercedes-Benz. Fangio won back-to-back World Championships with the revolutionary W196, showcasing supreme skill and consistency. His 2 titles with Mercedes were part of his incredible career total of 5 World Championships.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="champion-card">
+                        <img src="OIP.webp" alt="" class="card-img-top" style="height: 350px; object-fit: cover;">
+                        <h3 class="champion-name">Lewis Hamilton</h3>
+                        <div class="champion-years">2014 • 2015 • 2017 • 2018 • 2019 • 2020</div>
+                        <p class="champion-description">The most successful driver in Mercedes F1 history with 6 World Championships. Hamilton joined Mercedes in 2013 and led the team through their unprecedented hybrid era dominance. His 7 total championships match Michael Schumacher's all-time record. A true legend of the sport.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="champion-card">
+                        <img src="GetFile.avif" alt="" class="card-img-top" style="height: 350px; object-fit: cover;">
+                        <h3 class="champion-name">Nico Rosberg</h3>
+                        <div class="champion-years">2016</div>
+                        <p class="champion-description">The 2016 World Champion who defeated his teammate Lewis Hamilton in one of F1's most intense rivalries. After a thrilling season-long battle, Rosberg achieved his lifelong dream and immediately retired from racing, going out on top. His only championship was earned through determination and skill.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-body p-5">
+                            <h3 class="fw-bold mb-4 text-center">Mercedes F1 Legacy</h3>
+                            <div class="row g-4">
+                                <div class="col-md-4 text-center">
+                                    <div class="display-4 fw-bold text-primary mb-2">8</div>
+                                    <p class="text-muted">World Championships with Mercedes</p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <div class="display-4 fw-bold text-primary mb-2">3</div>
+                                    <p class="text-muted">Legendary Champions</p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <div class="display-4 fw-bold text-primary mb-2">125+</div>
+                                    <p class="text-muted">Grand Prix Victories</p>
+                                </div>
+                            </div>
+                            <hr class="my-4">
+                            <p class="text-center text-muted mb-0">
+                                Mercedes-Benz has established itself as one of the most successful teams in Formula One history, with an incredible streak of 8 consecutive Constructors' Championships from 2014 to 2021.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="text-white py-5">
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-4">Vehicles</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Passenger Cars</a></li>
+                        <li class="mb-2"><a href="#">SUVs</a></li>
+                        <li class="mb-2"><a href="#">AMG Models</a></li>
+                        <li class="mb-2"><a href="#">Maybach</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-4">Experience</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Museum</a></li>
+                        <li class="mb-2"><a href="#">Events</a></li>
+                        <li class="mb-2"><a href="#">Classic Center</a></li>
+                        <li class="mb-2"><a href="#">Test Drive</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-4">Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">About Us</a></li>
+                        <li class="mb-2"><a href="#">Careers</a></li>
+                        <li class="mb-2"><a href="#">Investors</a></li>
+                        <li class="mb-2"><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-4">Connect</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Contact</a></li>
+                        <li class="mb-2"><a href="#">Newsletter</a></li>
+                        <li class="mb-2"><a href="#">Social Media</a></li>
+                        <li class="mb-2"><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2025 Mercedes-Benz. All rights reserved. | Privacy | Terms | Cookies</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 1)';
+                navbar.style.boxShadow = '0 4px 15px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.champion-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Desy Auliani</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-dark: #000000;
+            --secondary-gray: #1a1a1a;
+            --mercedes-silver: #00d2be;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #f8f9fa;
+        }
+
+        /* Navbar Custom */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand img {
+            height: 28px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-dark);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .navbar-collapse {
+            z-index: 1050;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            z-index: 1060;
+            min-width: 220px;
+            right: 0;
+            left: auto;
+        }
+
+        .dropdown-item {
+            padding: 0.7rem 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background: #f8f9fa;
+            padding-left: 2rem;
+        }
+
+        .dropdown-item i {
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            padding-top: 120px;
+            padding-bottom: 60px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-gray) 100%);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%2300d2be" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom center no-repeat;
+            opacity: 0.5;
+        }
+
+        .profile-img-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-img-wrapper::after {
+            content: '';
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 3px solid var(--mercedes-silver);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0; }
+        }
+
+        .profile-name {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-title {
+            color: var(--mercedes-silver);
+            font-size: 1.2rem;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-body {
+            padding: 40px;
+        }
+
+        .biodata-section {
+            margin-bottom: 40px;
+        }
+
+        .biodata-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .biodata-title i {
+            color: var(--mercedes-silver);
+        }
+
+        .biodata-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .biodata-item:last-child {
+            border-bottom: none;
+        }
+
+        .biodata-label {
+            font-weight: 600;
+            color: #6c757d;
+            min-width: 150px;
+        }
+
+        .biodata-value {
+            color: var(--primary-dark);
+            flex: 1;
+        }
+
+        .social-media {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .social-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .social-linkedin {
+            background: #0077b5;
+        }
+
+        .social-github {
+            background: #333;
+        }
+
+        .social-twitter {
+            background: #1da1f2;
+        }
+
+        .social-email {
+            background: #ea4335;
+        }
+
+        .social-whatsapp {
+            background: #25d366;
+        }
+
+        .about-text {
+            color: #6c757d;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .skills-section {
+            margin-top: 40px;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-gray) 100%);
+            color: white;
+            border-radius: 25px;
+            margin: 5px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .skill-badge:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-section {
+                padding-top: 100px;
+            }
+
+            .profile-name {
+                font-size: 2rem;
+            }
+
+            .profile-img {
+                width: 150px;
+                height: 150px;
+            }
+
+            .profile-img-wrapper::after {
+                width: 170px;
+                height: 170px;
+            }
+
+            .biodata-label {
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="Mercedes.html">
+                <img src="Mercedes-Benz-Logo.png" alt="Logo Mercedes">
+                MERCEDES-BENZ
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="Mercedes.html">Home</a>
+                    </li>              
+                    <li class="nav-item">
+                        <a class="nav-link" href="Mercedes.html#vehicles">Vehicles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Mercedes.html#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Mercedes.html#innovation">Innovation</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            About
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="aboutmercy.html"><i class="bi bi-building"></i>About</a></li>
+                            <li><a class="dropdown-item" href="ourteam.html"><i class="bi bi-people"></i>Our Team</a></li>
+                            <li><a class="dropdown-item" href="history.html"><i class="bi bi-clock-history"></i>History</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item active" href="profilee.html"><i class="bi bi-person-circle"></i>My Profile</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <div class="profile-card">
+                        <!-- Profile Header -->
+                        <div class="profile-header">
+                            <div class="profile-img-wrapper">
+                                <img src="profil_desy.jpeg" alt="Desy Auliani" class="profile-img">
+                            </div>
+                            <h1 class="profile-name">Desy Auliani</h1>
+                            <p class="profile-title">Web Developer | Desktop Application | Mobile Developer</p>
+                        </div>
+
+                        <!-- Profile Body -->
+                        <div class="profile-body">
+                            <!-- About Section -->
+                            <div class="biodata-section">
+                                <h2 class="biodata-title">
+                                    <i class="bi bi-person-lines-fill"></i>
+                                    Tentang Saya
+                                </h2>
+                                <p class="about-text">
+                                   Halo! Saya Desy Auliani, mahasiswa Teknik Informatika yang memiliki minat besar dalam pengembangan perangkat lunak dan teknologi digital. Saat ini saya sedang mendalami berbagai aspek pemrograman, mulai dari web development, mobile application, hingga desktop application. Saya selalu antusias untuk belajar teknologi baru dan mengaplikasikannya dalam proyek-proyek nyata. Melalui perjalanan akademis saya, saya berkomitmen untuk terus mengembangkan skill dan berkontribusi dalam dunia teknologi informasi.
+                                </p>
+                            </div>
+
+                            <!-- Biodata Section -->
+                            <div class="biodata-section">
+                                <h2 class="biodata-title">
+                                    <i class="bi bi-info-circle-fill"></i>
+                                    Biodata
+                                </h2>
+                                <div class="biodata-item">
+                                    <div class="biodata-label"><i class="bi bi-person-fill me-2"></i>Nama Lengkap</div>
+                                    <div class="biodata-value">Desy Auliani</div>
+                                </div>
+                                <div class="biodata-item">
+                                    <div class="biodata-label"><i class="bi bi-calendar-fill me-2"></i>Tanggal Lahir</div>
+                                    <div class="biodata-value">11 Desember 2007</div>
+                                </div>
+                                <div class="biodata-item">
+                                    <div class="biodata-label"><i class="bi bi-geo-alt-fill me-2"></i>Alamat</div>
+                                    <div class="biodata-value">Benua Anyar, Kalimantan Selatan</div>
+                                </div>
+                                <div class="biodata-item">
+                                    <div class="biodata-label"><i class="bi bi-envelope-fill me-2"></i>Email</div>
+                                    <div class="biodata-value">2410010416@uniska-bjm.ac.id</div>
+                                </div>
+                                <div class="biodata-item">
+                                    <div class="biodata-label"><i class="bi bi-telephone-fill me-2"></i>Telepon</div>
+                                    <div class="biodata-value">+62 895-9020-3050</div>
+                                </div>
+                                <div class="biodata-item">
+                                    <div class="biodata-label"><i class="bi bi-mortarboard-fill me-2"></i>Pendidikan</div>
+                                    <div class="biodata-value">S1 Teknik Informatika</div>
+                                </div>
+                            </div>
+
+                            <!-- Skills Section -->
+                            <div class="skills-section">
+                                <h2 class="biodata-title">
+                                    <i class="bi bi-code-slash"></i>
+                                    Keahlian
+                                </h2>
+                                <div class="text-center">
+                                    <span class="skill-badge">HTML & CSS</span>
+                                    <span class="skill-badge">JavaScript</span>
+                                    <span class="skill-badge">Bootstrap</span>
+                                    <span class="skill-badge">React.js</span>
+                                    <span class="skill-badge">Node.js</span>
+                                    <span class="skill-badge">Python</span>
+                                    <span class="skill-badge">Java</span>
+                                    <span class="skill-badge">Flutter</span>
+                                    <span class="skill-badge">MySQL</span>
+                                    <span class="skill-badge">Git & GitHub</span>
+                                </div>
+                            </div>
+
+                            <!-- Social Media Section -->
+                            <div class="biodata-section mt-5">
+                                <h2 class="biodata-title">
+                                    <i class="bi bi-share-fill"></i>
+                                    Sosial Media
+                                </h2>
+                                <div class="social-media">
+                                    <a href="#" target="_blank" class="social-btn social-instagram" title="Instagram">
+                                        <i class="bi bi-instagram"></i>
+                                    </a>
+                                    <a href="#" target="_blank" class="social-btn social-linkedin" title="LinkedIn">
+                                        <i class="bi bi-linkedin"></i>
+                                    </a>
+                                    <a href="https://github.com/desiauliani" target="_blank" class="social-btn social-github" title="GitHub">
+                                        <i class="bi bi-github"></i>
+                                    </a>
+                                    <a href="#" target="_blank" class="social-btn social-twitter" title="Twitter">
+                                        <i class="bi bi-twitter"></i>
+                                    </a>
+                                    <a href="mailto:2410010416@uniska-bjm.ac.id" class="social-btn social-email" title="Email">
+                                        <i class="bi bi-envelope-fill"></i>
+                                    </a>
+                                    <a href="https://wa.me/6289590203050" target="_blank" class="social-btn social-whatsapp" title="WhatsApp">
+                                        <i class="bi bi-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

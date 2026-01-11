@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Test Drive - Mercedes-Benz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-dark: #000000;
+            --secondary-gray: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #f8f9fa;
+        }
+
+        /* Navbar Custom */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand img {
+            height: 28px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-dark);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            z-index: 1060;
+            min-width: 220px; 
+            right: 0;  
+            left: auto;              
+        }
+
+        .dropdown-item {
+            padding: 0.7rem 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background: #f8f9fa;
+            padding-left: 2rem;
+        }
+
+        .dropdown-item i {
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .form-header p {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-dark);
+            box-shadow: 0 0 0 0.2rem rgba(0,0,0,0.1);
+        }
+
+        .btn-submit {
+            background: var(--primary-dark);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .vehicle-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .vehicle-option:hover {
+            border-color: var(--primary-dark);
+            background: #f8f9fa;
+        }
+
+        .vehicle-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-gray);
+        }
+
+        footer a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .form-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="Mercedes.html">
+                <img src="Mercedes-Benz-Logo.png" alt="Logo Mercedes">
+                MERCEDES-BENZ
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="Mercedes.html">Home</a>
+                    </li>              
+                    <li class="nav-item">
+                        <a class="nav-link" href="Mercedes.html#vehicles">Vehicles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Mercedes.html#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Mercedes.html#innovation">Innovation</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="aboutmercy.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            About
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="aboutmercy.html#company"><i class="bi bi-building"></i>About</a></li>
+                            <li><a class="dropdown-item" href="ourteam.html"><i class="bi bi-people"></i>Our Team</a></li>
+                            <li><a class="dropdown-item" href="history.html"><i class="bi bi-clock-history"></i>History</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="profilee.html"><i class="bi bi-person-circle"></i>My Profile</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container py-5">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>Book Your Test Drive</h1>
+                    <p>Experience the excellence of Mercedes-Benz firsthand</p>
+                </div>
+
+                <div id="formContent">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label for="firstName" class="form-label">First Name *</label>
+                            <input type="text" class="form-control" id="firstName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="lastName" class="form-label">Last Name *</label>
+                            <input type="text" class="form-control" id="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-2">
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-control" id="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="form-label">Select Vehicle *</label>
+                        <div class="vehicle-option">
+                            <input type="radio" name="vehicle" id="amg1" value="AMG-1">
+                            <label for="amg1" style="cursor: pointer; margin: 0; flex: 1;">
+                                <strong>AMG-1</strong> - The one and only
+                            </label>
+                        </div>
+                        <div class="vehicle-option">
+                            <input type="radio" name="vehicle" id="amggt" value="AMG GT">
+                            <label for="amggt" style="cursor: pointer; margin: 0; flex: 1;">
+                                <strong>AMG GT</strong> - Pure driving performance
+                            </label>
+                        </div>
+                        <div class="vehicle-option">
+                            <input type="radio" name="vehicle" id="w16" value="Mercedes W16">
+                            <label for="w16" style="cursor: pointer; margin: 0; flex: 1;">
+                                <strong>Mercedes W16</strong> - Formula One racing car
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-2">
+                        <div class="col-md-6">
+                            <label for="testDate" class="form-label">Preferred Date *</label>
+                            <input type="date" class="form-control" id="testDate" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="testTime" class="form-label">Preferred Time *</label>
+                            <select class="form-select" id="testTime" required>
+                                <option value="">Select time</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="13:00">01:00 PM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label for="location" class="form-label">Preferred Dealership *</label>
+                        <select class="form-select" id="location" required>
+                            <option value="">Select location</option>
+                            <option value="jakarta">Jakarta Showroom</option>
+                            <option value="surabaya">Surabaya Showroom</option>
+                            <option value="bandung">Banjarmasin Showroom</option>
+                            <option value="bali">Banjarbaru Showroom</option>
+                        </select>
+                    </div>
+
+                    <div class="mt-4">
+                        <label for="message" class="form-label">Additional Message (Optional)</label>
+                        <textarea class="form-control" id="message" rows="4" placeholder="Any special requests or questions?"></textarea>
+                    </div>
+
+                    <div class="mt-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="agree" required>
+                            <label class="form-check-label" for="agree">
+                                I agree to the terms and conditions and privacy policy *
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <button type="button" class="btn-submit" onclick="submitForm()">
+                            <i class="bi bi-calendar-check me-2"></i>Book Test Drive
+                        </button>
+                    </div>
+                </div>
+
+                <div id="successMessage" style="display: none; text-align: center;">
+                    <div style="font-size: 4rem; color: #0c5a1e; margin-bottom: 1rem;">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <h2 style="color: var(--primary-dark); margin-bottom: 1rem;">Booking Confirmed!</h2>
+                    <p style="color: #6c757d; font-size: 1.1rem; margin-bottom: 2rem;">
+                        Thank you for your interest in Mercedes-Benz. We will contact you shortly to confirm your test drive appointment.
+                    </p>
+                    <button type="button" class="btn btn-dark btn-lg px-5" onclick="resetForm()">
+                        Book Another Test Drive
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-white py-5">
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-4">Vehicles</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Passenger Cars</a></li>
+                        <li class="mb-2"><a href="#">SUVs</a></li>
+                        <li class="mb-2"><a href="#">AMG Models</a></li>
+                        <li class="mb-2"><a href="#">Maybach</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-4">Experience</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Museum</a></li>
+                        <li class="mb-2"><a href="#">Events</a></li>
+                        <li class="mb-2"><a href="#">Classic Center</a></li>
+                        <li class="mb-2"><a href="#">Test Drive</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-4">Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">About Us</a></li>
+                        <li class="mb-2"><a href="#">Careers</a></li>
+                        <li class="mb-2"><a href="#">Investors</a></li>
+                        <li class="mb-2"><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-4">Connect</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Contact</a></li>
+                        <li class="mb-2"><a href="#">Newsletter</a></li>
+                        <li class="mb-2"><a href="#">Social Media</a></li>
+                        <li class="mb-2"><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2025 Mercedes-Benz. All rights reserved. | Privacy | Terms | Cookies</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function submitForm() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const vehicle = document.querySelector('input[name="vehicle"]:checked');
+            const testDate = document.getElementById('testDate').value;
+            const testTime = document.getElementById('testTime').value;
+            const location = document.getElementById('location').value;
+            const agree = document.getElementById('agree').checked;
+
+            if (!firstName || !lastName || !email || !phone || !vehicle || !testDate || !testTime || !location || !agree) {
+                alert('Please fill in all required fields and agree to the terms and conditions.');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            // Hide form and show success message
+            document.getElementById('formContent').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('formContent').style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+            
+            // Reset all form fields
+            document.getElementById('firstName').value = '';
+            document.getElementById('lastName').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('testDate').value = '';
+            document.getElementById('testTime').value = '';
+            document.getElementById('location').value = '';
+            document.getElementById('message').value = '';
+            document.getElementById('agree').checked = false;
+            
+            const vehicleRadios = document.querySelectorAll('input[name="vehicle"]');
+            vehicleRadios.forEach(radio => radio.checked = false);
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('testDate').setAttribute('min', today);
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 1)';
+                navbar.style.boxShadow = '0 4px 15px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
